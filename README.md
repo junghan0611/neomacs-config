@@ -9,14 +9,14 @@ touch `~/.emacs.d` or `~/.config/emacs`. The same profile runs on GNU Emacs and 
 [Neomacs][neomacs], a Rust reimplementation of the Emacs core, so the two can be
 compared side by side.
 
-> Status: GNU Emacs 31.1 and Neomacs 0.0.20 passed the GUI-startup checks;
-> basic Neomacs GUI operation was also confirmed by the user. Forked from EWS
+> Status: GNU Emacs 31.1 and Neomacs 0.0.20 are the tested baseline. Neomacs 0.0.21
+> passed the startup gate but hit a redisplay regression; it is not the default. Forked from EWS
 > (formerly `ews-config`); upstream fixes are taken one by one. The personal layer
 > remains Korean-first while this grows into a reusable sample profile.
 
 ## Requirements
 
-- GNU Emacs 29 or later (tested on 31.1), and optionally Neomacs (tested on 0.0.20)
+- GNU Emacs 29 or later (tested on 31.1), and optionally Neomacs (baseline: 0.0.20)
 - Network access to GNU ELPA, NonGNU ELPA and MELPA on first start
 - Optional external tools that EWS checks for at startup: `gs`/`mutool`, `pdftotext`,
   `soffice`, `zip`, `ddjvu`, `curl`, `mpv`, `ripgrep`, `convert`, `dvipng`, `latex`,
@@ -38,8 +38,9 @@ cd neomacs-config
 
 `./run.sh help` lists every option. `EMACS_BIN` and `NEOMACS_BIN` select the binaries;
 without `NEOMACS_BIN`, `run.sh` uses `neomacs` on `PATH` or the release AppImage
-(default: 0.0.20; override with `NEOMACS_VERSION`). Upgrade measurements and remaining
-manual checks are in [the 0.0.20 validation report](documents/neomacs-0.0.20-validation.md).
+(default: 0.0.20; override with `NEOMACS_VERSION`). On NixOS the launcher runs the
+AppImage through `appimage-run`. See the [0.0.21 validation report](documents/neomacs-0.0.21-validation.md)
+for the redisplay regression, version comparison, and hybrid-GPU test.
 
 The first start on each runtime installs packages inside the repo — `elpa/` for GNU
 Emacs, `elpa-neomacs/` for Neomacs — and takes a few minutes. Customizations are saved
@@ -50,7 +51,7 @@ start in that case.
 
 ## Neomacs 0.0.20 snapshot
 
-- The default AppImage is 0.0.20. Its D-Bus fixes let this profile stop blocking
+- The 0.0.20 D-Bus fixes let this profile stop blocking
   EMMS MPRIS registration; actual playback and desktop media keys remain manual checks.
 - Casual no longer needs source-only loading. Freshly compiled Casual and gptel
   bytecode passed a separate-process load check (127 files).
