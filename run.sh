@@ -23,7 +23,7 @@
 #   EMACS_BIN=<path>           GNU Emacs binary (default: emacs on PATH)
 #   NEOMACS_BIN=<path>         Neomacs binary; otherwise `neomacs` on PATH,
 #                              otherwise the release AppImage via appimage-run
-#   NEOMACS_VERSION=0.0.20     AppImage version to look for / fetch
+#   NEOMACS_VERSION=0.0.22     AppImage version to look for / fetch
 #   CHECK_TIMEOUT=900          seconds before a check is declared hung
 #
 # check boots the real GUI startup path (early-init.el, init.el) on a
@@ -36,7 +36,7 @@ set -euo pipefail
 
 PROFILE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 EMACS_BIN="${EMACS_BIN:-emacs}"
-NEOMACS_VERSION="${NEOMACS_VERSION:-0.0.20}"
+NEOMACS_VERSION="${NEOMACS_VERSION:-0.0.22}"
 APPIMAGE_DIR="${NEOMACS_APPIMAGE_DIR:-$HOME/.local/bin}"
 APPIMAGE="${APPIMAGE_DIR}/neomacs-${NEOMACS_VERSION}-x86_64-unknown-linux-gnu.AppImage"
 CHECK_TIMEOUT="${CHECK_TIMEOUT:-900}"

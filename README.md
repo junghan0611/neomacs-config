@@ -9,14 +9,14 @@ touch `~/.emacs.d` or `~/.config/emacs`. The same profile runs on GNU Emacs and 
 [Neomacs][neomacs], a Rust reimplementation of the Emacs core, so the two can be
 compared side by side.
 
-> Status: GNU Emacs 31.1 and Neomacs 0.0.20 are the tested baseline. Neomacs 0.0.21
-> passed the startup gate but hit a redisplay regression; it is not the default. Forked from EWS
+> Status: GNU Emacs 31.1 and Neomacs 0.0.22 pass the startup gate. The v0.0.21
+> startup redisplay regression did not reproduce on v0.0.22 under Xvfb. Forked from EWS
 > (formerly `ews-config`); upstream fixes are taken one by one. The personal layer
 > remains Korean-first while this grows into a reusable sample profile.
 
 ## Requirements
 
-- GNU Emacs 29 or later (tested on 31.1), and optionally Neomacs (baseline: 0.0.20)
+- GNU Emacs 29 or later (tested on 31.1), and optionally Neomacs (tested on 0.0.22)
 - Network access to GNU ELPA, NonGNU ELPA and MELPA on first start
 - Optional external tools that EWS checks for at startup: `gs`/`mutool`, `pdftotext`,
   `soffice`, `zip`, `ddjvu`, `curl`, `mpv`, `ripgrep`, `convert`, `dvipng`, `latex`,
@@ -38,9 +38,10 @@ cd neomacs-config
 
 `./run.sh help` lists every option. `EMACS_BIN` and `NEOMACS_BIN` select the binaries;
 without `NEOMACS_BIN`, `run.sh` uses `neomacs` on `PATH` or the release AppImage
-(default: 0.0.20; override with `NEOMACS_VERSION`). On NixOS the launcher runs the
-AppImage through `appimage-run`. See the [0.0.21 validation report](documents/neomacs-0.0.21-validation.md)
-for the redisplay regression, version comparison, and hybrid-GPU test.
+(default: 0.0.22; override with `NEOMACS_VERSION`). On NixOS the launcher runs the
+AppImage through `appimage-run`. See the [0.0.22 validation report](documents/neomacs-0.0.22-validation.md)
+for the redisplay comparison and hybrid-GPU test. To use the earlier baseline if
+its AppImage is installed, run `NEOMACS_VERSION=0.0.20 ./run.sh neo`.
 
 The first start on each runtime installs packages inside the repo — `elpa/` for GNU
 Emacs, `elpa-neomacs/` for Neomacs — and takes a few minutes. Customizations are saved

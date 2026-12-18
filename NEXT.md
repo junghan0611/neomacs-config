@@ -12,19 +12,18 @@
 - [x] **4. 이름 변경** (2026-09-27) — GitHub·`origin`·로컬 경로 모두 `neomacs-config`
 - [x] **5. Neomacs 커버** (2026-09-27) — 헤드리스 green 양쪽, GLG GUI 판정 "둘 다
       동작은 잘 된다". **Neomacs 검수의 주인은 이 리포** (GLG)
-- [ ] **6. 메인 전환 + 범용 샘플화** ← CURRENT: Neomacs 후속 정식 릴리스 대기.
+- [ ] **6. 메인 전환 + 범용 샘플화** ← CURRENT: Cyborg에서 0.0.22 실제 화면 검수.
       GLG가 이 리포를 메인으로 쓴다(Casual 기본).
       자리잡으면 GLG 층을 영어로, 사용자 가이드. doomemacs-config는 레퍼런스일 뿐
 
 ## NOW
 
-- Current: Cyborg에서 0.0.21 실사용 보류(GLG, 2026-11-28). 기본 런처는 0.0.20 유지.
-  동일 프로필의 무입력 Xvfb 시작에서 레이아웃 오류 0.0.21 3/3, 0.0.20 0/3.
-  `check-all`은 통과해도 이 오류를 놓쳤다. RTX 4060/Vulkan 선택은 가상 화면에서만 확인.
-- Next: 수정이 포함된 후속 정식 릴리스가 나오면 GNU 기준선 → 새 버전 Xvfb 부팅과
-  `LayoutConvergenceError` 로그 비교 → GLG 실제 화면 검수 순으로 재개한다.
-  `window-live-p`는 실제 화면에서만 관측. 그 전까지 추가 우회나 GUI 검수는 하지 않는다.
-  상세와 upstream 수정 링크는 [0.0.21 검증](documents/neomacs-0.0.21-validation.md).
+- Current: Cyborg에서 0.0.22를 기본값으로 적용. GNU 31.1 / Neomacs `check-all` 통과.
+  동일 프로필의 무입력 Xvfb 시작에서 레이아웃 오류 0.0.21 3/3 → 0.0.22 0/3.
+  두 버전 모두 오프로딩 강제 없이 RTX 4060/Vulkan 선택. [0.0.22 검증](documents/neomacs-0.0.22-validation.md).
+- Next: GLG가 `./run.sh neo`로 지난 실제 화면의 연속 오류와 `window-live-p` 재발 여부,
+  한글 조합·CJK 폭·`<f1>`·EMMS를 확인한다. 문제가 있으면 직전 조작과 로그를 남기고
+  `NEOMACS_VERSION=0.0.20 ./run.sh neo`로 복귀. 창은 요청 없이 띄우지 않는다.
 - detour 복귀 조건: 세부 GUI 확인 → EWS 불필요 패키지 정리(GLG가 목록을 본다).
 - 이전 기준선과 닫힌 변경은 [0.0.20 검증](documents/neomacs-0.0.20-validation.md) 및
   [v2026.10.25](CHANGELOG.md#v20261025--neomacs-0020-fewer-workarounds).
