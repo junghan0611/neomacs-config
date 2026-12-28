@@ -35,8 +35,11 @@
 (setq default-input-method "korean-hangul"
       input-method-verbose-flag nil
       input-method-highlight-flag nil)
-(keymap-global-set "S-SPC" #'toggle-input-method)
-(keymap-global-set "<Hangul>" #'toggle-input-method)
+;; The Korean language environment sets S-SPC itself; apply our bindings after it.
+(dolist (key my/input-method-keys)
+  (keymap-global-set key #'toggle-input-method))
+(with-eval-after-load 'mouse
+  (keymap-set context-menu-mode-map "<menu>" #'toggle-input-method))
 
 ;;;; Fonts
 
@@ -64,17 +67,13 @@
 
 ;;;; Keys
 
-;; M-e opens the EWS prefix directly: the same keymap as C-c w, so every
-;; binding under C-c w, including ones added later, is reachable here.
-;; M-e was `forward-sentence'; Evil's ) covers that.
-(keymap-global-set "M-e" (keymap-lookup global-map "C-c w"))
+;; Keep the notes shortcut independent of the EWS menu on C-c w.
+(defvar-keymap my/notes-map
+  :doc "Denote and note commands under M-e."
+  "f" #'consult-notes)
+(keymap-global-set "M-e" my/notes-map)
 (with-eval-after-load 'which-key
-  (pcase-dolist (`(,key . ,name)
-                 '(("" . "Emacs Writing Studio") (" b" . "Bibliographic")
-                   (" d" . "Denote") (" m" . "Multimedia")
-                   (" s" . "Spelling and Grammar") (" t" . "Themes")
-                   (" x" . "Explore")))
-    (which-key-add-key-based-replacements (concat "M-e" key) name)))
+  (which-key-add-key-based-replacements "M-e" "Notes"))
 
 ;;;; Themes
 
@@ -101,6 +100,7 @@
 (add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
 (require 'casual-config)
 (require 'gptel-config)
+(require 'journal-config)
 
 ;;;; Theme
 

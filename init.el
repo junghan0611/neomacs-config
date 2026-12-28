@@ -168,6 +168,8 @@
   (which-key-mode)
   :custom
   (which-key-max-description-length 40)
+  ;; Wait for an actual pause; keep the secondary delay at its default.
+  (which-key-idle-delay 0.4)
   (which-key-lighter nil)
   (which-key-sort-order 'which-key-description-order)
   :init

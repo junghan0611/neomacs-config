@@ -4,6 +4,27 @@ Snapshots of this profile, tagged `vYYYY.M.D[-suffix]`. Newest first.
 
 ## Unreleased
 
+## v2026.12.28 — Neomacs 0.0.23 and everyday keybindings
+
+### Neomacs
+
+- Recorded the v0.0.21 redisplay regression (`0ad78ea`): three of three isolated profile starts logged `LayoutConvergenceError`; the real desktop also logged a `window-live-p` error. The launcher stayed on 0.0.20 at the time. See the [0.0.21 report](documents/neomacs-0.0.21-validation.md).
+- Moved the default to v0.0.22 (`be83e04`), which contains the upstream redisplay fix. The layout error did not reproduce in three isolated v0.0.22 starts. See the [0.0.22 report](documents/neomacs-0.0.22-validation.md).
+- Raised the default AppImage to v0.0.23 and verified its SHA-256 against the upstream checksum file and GitHub asset digest. Kept v0.0.22 and v0.0.20 available through `NEOMACS_VERSION` when installed.
+- Added confirmation to `SPC b d` on Neomacs only: its built-in close command skipped the prompt for a modified file buffer. GNU Emacs still uses `kill-current-buffer` directly.
+
+### Profile
+
+- Made `M-e f` open `consult-notes` without changing the EWS `C-c w` map or Casual `<f1>`.
+- Lowered the which-key idle delay from 1.0 to 0.4 seconds. Median `C-c w` popup time over three Xvfb trials fell from 1,010 to 410 ms on GNU and from 1,012 to 411 ms on Neomacs.
+- Added normal-state journal keys (`SPC n SPC`, `SPC n j j`) using the existing Monday-based weekly file format, and file/buffer keys (`SPC f s`, `SPC b d`, `SPC b b`). Journal shortcuts neither move outstanding tasks nor rebuild the agenda.
+- Added half-page scrolling on `M-u` and `M-v`. Bound `S-SPC`, `<Hangul>`, `<Alt_R>`, and `<menu>` to toggle the input method in Evil insert state, with the normal-state guard and the insert cursor indicator intact. The profile does not remap physical keys.
+
+### Validation
+
+- GNU Emacs 31.1 and Neomacs 0.0.23 passed the isolated Xvfb `./run.sh check-all` gate. Three separate Neomacs starts and a Casual F1 keypress probe logged neither `LayoutConvergenceError` nor `window-live-p`. See the [0.0.23 report](documents/neomacs-0.0.23-validation.md).
+- Verified note selection, journal navigation and entry creation on fixtures, file saving, modified-buffer close cancellation and confirmation, buffer switching, and Casual F1 on both runtimes. The four input-method events passed synthetic tests with `context-menu-mode` on and off. Real-desktop redisplay, physical-key delivery, Hangul composition, CJK fonts, and EMMS remain manual checks.
+
 ## v2026.10.25 — Neomacs 0.0.20, fewer workarounds
 
 ### Neomacs

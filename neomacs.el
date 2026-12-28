@@ -70,6 +70,20 @@
 ;; still need recompilation; gptel-rewrite.elc from 0.0.19 retained the
 ;; (void-variable lambda) failure until rebuilt.
 
+;;;; Confirm before closing a modified file
+
+;; On 0.0.23, `kill-current-buffer' closed a modified file buffer without
+;; confirmation in the Xvfb test. Guard only this profile's leader binding.
+(defun my/neomacs-kill-current-buffer ()
+  "Close the current buffer after confirming any unsaved file edits."
+  (interactive)
+  (let ((buffer (current-buffer)))
+    (when (or (not (and buffer-file-name (buffer-modified-p)))
+              (y-or-n-p (format "Buffer %s modified; kill anyway? " (buffer-name))))
+      (kill-buffer buffer))))
+
+(keymap-set my/normal-leader-map "b d" #'my/neomacs-kill-current-buffer)
+
 ;;;; Renderer effects off
 
 ;; Of the 159 renderer effects `neomacs-effect-names' lists, six are on

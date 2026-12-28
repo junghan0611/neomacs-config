@@ -110,6 +110,10 @@
 
 (keymap-global-set "<escape>" #'keyboard-escape-quit)
 
+;; Match the reference's unqualified (global) half-page bindings.
+(keymap-global-set "M-u" #'evil-scroll-up)
+(keymap-global-set "M-v" #'evil-scroll-down)
+
 (with-eval-after-load 'vertico
   (keymap-set vertico-map "C-j" #'vertico-next)
   (keymap-set vertico-map "C-k" #'vertico-previous)
@@ -126,6 +130,18 @@
   ;; "." searches with consult-line; "/" stays evil search.
   (evil-global-set-key 'normal "." #'consult-line)
   (evil-global-set-key 'normal (kbd "DEL") #'evil-switch-to-windows-last-buffer)
+
+  ;; Keep the leader small and only in normal state.
+  (defvar-keymap my/normal-leader-map
+    "f s" #'save-buffer
+    "b d" #'kill-current-buffer
+    "b b" #'switch-to-buffer
+    "n SPC" #'my/org-journal-last-entry
+    "n j j" #'my/org-journal-new-entry)
+  (keymap-set evil-normal-state-map "SPC" my/normal-leader-map)
+  (with-eval-after-load 'which-key
+    (which-key-add-key-based-replacements
+      "SPC f" "Files" "SPC b" "Buffers" "SPC n" "Notes" "SPC n j" "Journal"))
 
   (keymap-set evil-motion-state-map "L" nil)
   (keymap-set evil-motion-state-map "M" nil)
@@ -159,11 +175,14 @@
   (apply fn args)
   (+evil-input-method-cursor))
 
+(defconst my/input-method-keys '("S-SPC" "<Hangul>" "<Alt_R>" "<menu>")
+  "Application key events reserved for input-method toggling.")
+
 (with-eval-after-load 'evil
   (dolist (map (list evil-motion-state-map evil-normal-state-map
                      evil-visual-state-map))
-    (keymap-set map "<Hangul>" #'+evil-block-toggle-input-method)
-    (keymap-set map "S-SPC" #'+evil-block-toggle-input-method))
+    (dolist (key my/input-method-keys)
+      (keymap-set map key #'+evil-block-toggle-input-method)))
   (add-hook 'evil-insert-state-entry-hook #'+evil-input-method-cursor)
   (advice-add 'toggle-input-method :around #'+evil-input-method-cursor-a)
   (advice-add 'set-input-method :around #'+evil-input-method-cursor-a))
