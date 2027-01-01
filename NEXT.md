@@ -12,16 +12,17 @@
 - [x] **4. 이름 변경** (2026-09-27) — GitHub·`origin`·로컬 경로 모두 `neomacs-config`
 - [x] **5. Neomacs 커버** (2026-09-27) — 헤드리스 green 양쪽, GLG GUI 판정 "둘 다
       동작은 잘 된다". **Neomacs 검수의 주인은 이 리포** (GLG)
-- [ ] **6. 메인 전환 + 범용 샘플화** ← CURRENT: Cyborg에서 0.0.23 실제 화면 검수.
+- [ ] **6. 메인 전환 + 범용 샘플화** ← CURRENT: Cyborg에서 0.0.24 실제 화면 검수.
       GLG가 이 리포를 메인으로 쓴다(Casual 기본).
       자리잡으면 GLG 층을 영어로, 사용자 가이드. doomemacs-config는 레퍼런스일 뿐
 
 ## NOW
 
-- Current: 0.0.23 기본값과 편집 키 변경의 격리 검증을 마쳤다. 변경과 수치는 [v2026.12.28](CHANGELOG.md#v20261228--neomacs-0023-and-everyday-keybindings); 실제 화면과 물리 키 검수는 남아 있다.
+- Current: 0.0.24를 기본값으로 올렸다. [격리 검증](documents/neomacs-0.0.24-validation.md)에서 GNU 기준선, Neomacs 부팅 3/3과 편집 키 통과. 순정 0.0.24도 확인 없이 수정 파일 버퍼를 닫으므로 `SPC b d` 가드는 유지한다.
+- 범위: 독립 미니멀 프로파일에서 GNU 기준선 대비 Neomacs 코어 호환·회귀만 검수한다. Doom 지원은 별도이며, 여기서 포팅·기능 이식·검증 범위 확대는 하지 않는다.
 - Next: GLG가 `./run.sh neo`로 실제 화면의 연속 레이아웃 오류와 `window-live-p` 재발 여부,
   한글 조합·CJK 폭·`<f1>`·EMMS를 확인한다. 재발하면 직전 조작과 로그를 남기고
-  `NEOMACS_VERSION=0.0.22 ./run.sh neo`로 복귀한다(`0.0.20`도 보존). 창은 요청 없이 띄우지 않는다.
+  `NEOMACS_VERSION=0.0.23 ./run.sh neo`로 복귀한다(`0.0.22`·`0.0.20`도 보존). 창은 요청 없이 띄우지 않는다.
   같은 실사용에서 which-key 0.4초가 적당한지, `M-e f`의 검색 범위와 주간 저널 두 키,
   `M-u`/`M-v` 스크롤과 저장·버퍼 리더가 손에 맞는지 확인한다. `SPC n j j`는 실제로 기록할 때만 쓴다.
   물리 한영 키가 `S-SPC`/`<Hangul>`/`<Alt_R>`/`<menu>` 중 어떤 이벤트로 전달되는지는 실제 화면에서 확인한다.

@@ -9,14 +9,14 @@ touch `~/.emacs.d` or `~/.config/emacs`. The same profile runs on GNU Emacs and 
 [Neomacs][neomacs], a Rust reimplementation of the Emacs core, so the two can be
 compared side by side.
 
-> Status: GNU Emacs 31.1 and Neomacs 0.0.23 pass the startup gate. The v0.0.21
-> startup redisplay regression did not reproduce on v0.0.23 under Xvfb. Forked from EWS
+> Status: GNU Emacs 31.1 and Neomacs 0.0.24 pass the startup gate. The v0.0.21
+> startup redisplay regression did not reproduce on v0.0.24 under Xvfb. Forked from EWS
 > (formerly `ews-config`); upstream fixes are taken one by one. The personal layer
 > remains Korean-first while this grows into a reusable sample profile.
 
 ## Requirements
 
-- GNU Emacs 29 or later (tested on 31.1), and optionally Neomacs (tested on 0.0.23)
+- GNU Emacs 29 or later (tested on 31.1), and optionally Neomacs (tested on 0.0.24)
 - Network access to GNU ELPA, NonGNU ELPA and MELPA on first start
 - Optional external tools that EWS checks for at startup: `gs`/`mutool`, `pdftotext`,
   `soffice`, `zip`, `ddjvu`, `curl`, `mpv`, `ripgrep`, `convert`, `dvipng`, `latex`,
@@ -38,11 +38,11 @@ cd neomacs-config
 
 `./run.sh help` lists every option. `EMACS_BIN` and `NEOMACS_BIN` select the binaries;
 without `NEOMACS_BIN`, `run.sh` uses `neomacs` on `PATH` or the release AppImage
-(default: 0.0.23; override with `NEOMACS_VERSION`). On NixOS the launcher runs the
-AppImage through `appimage-run`. See the [0.0.23 validation report](documents/neomacs-0.0.23-validation.md)
-for the Xvfb startup, Casual, and redisplay checks. If the older AppImages are
-installed, use `NEOMACS_VERSION=0.0.22 ./run.sh neo` to return to the previous
-default, or `NEOMACS_VERSION=0.0.20 ./run.sh neo` for the earlier fallback.
+(default: 0.0.24; override with `NEOMACS_VERSION`). On NixOS the launcher runs the
+AppImage through `appimage-run`. See the [0.0.24 validation report](documents/neomacs-0.0.24-validation.md)
+for startup, keybinding, and redisplay checks. If the older AppImages are
+installed, use `NEOMACS_VERSION=0.0.23 ./run.sh neo` to return to the previous
+default; `0.0.22` and `0.0.20` remain earlier fallbacks.
 
 The first start on each runtime installs packages inside the repo — `elpa/` for GNU
 Emacs, `elpa-neomacs/` for Neomacs — and takes a few minutes. Customizations are saved
